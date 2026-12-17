@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilek Güzel Candan | Fen Bilimleri Özel Ders & YouTube Kanalı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Canlı ve Ferah Bilim Arka Planı */
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 35%, #f0fdfa 70%, #fefce8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Arka Plan Canvas (Yıldızlar & Gezegenler) */
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Gerçekçi Dönen Dünya Simülasyonu */
+        .earth-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .earth-globe {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: #0284c7;
+            background-image: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 55%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="%230ea5e9"/><path d="M90,90 Q130,60 170,95 T210,160 Q180,220 130,240 T70,170 Z" fill="%2322c55e"/><path d="M240,210 Q280,190 310,240 T280,330 Q230,320 220,270 Z" fill="%2316a34a"/><path d="M400,70 Q480,40 560,90 T620,170 Q570,220 490,210 T410,150 Z" fill="%2322c55e"/><path d="M430,210 Q480,200 510,260 T470,340 Q420,310 410,260 Z" fill="%2315803d"/><path d="M640,240 Q700,220 730,270 T690,320 Q640,310 640,240 Z" fill="%2322c55e"/><path d="M40,40 Q180,20 350,45 T720,35" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="18" stroke-linecap="round"/><path d="M120,140 Q260,120 420,150 T760,130" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="14" stroke-linecap="round"/><path d="M80,280 Q220,260 390,290 T700,270" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="12" stroke-linecap="round"/></svg>');
+            background-size: auto, 200% 100%;
+            box-shadow: 
+                inset -25px -20px 45px rgba(3, 105, 161, 0.75),
+                inset 12px 12px 25px rgba(186, 230, 253, 0.6),
+                0 0 40px rgba(14, 165, 233, 0.45);
+            animation: spin-earth 18s linear infinite;
+            z-index: 10;
+        }
+        @keyframes spin-earth {
+            0% { background-position: 0 0, 0% 0%; }
+            100% { background-position: 0 0, 200% 0%; }
+        }
+
+        /* Ay ve Mars Yörüngesi */
+        .moon-orbit {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 2px dashed rgba(14, 165, 233, 0.35);
+            border-radius: 50%;
+            animation: orbit-spin 12s linear infinite;
+            z-index: 5;
+        }
+        .moon {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f8fafc, #cbd5e1 65%, #64748b);
+            box-shadow: 0 0 15px rgba(148, 163, 184, 0.6);
+        }
+
+        .planet-orbit {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1.5px dashed rgba(245, 158, 11, 0.35);
+            border-radius: 50%;
+            animation: orbit-spin-reverse 22s linear infinite;
+            z-index: 2;
+        }
+        .mars {
+            position: absolute;
+            bottom: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fdba74, #ea580c 70%, #9a3412);
+            box-shadow: 0 0 15px rgba(234, 88, 12, 0.45);
+        }
+
+        @keyframes orbit-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes orbit-spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+        }
+        .whatsapp-pulse { animation: pulse-green 2s infinite; }
+
+        /* Cam Efekti (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.15);
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased relative">
+
+    <!-- Arka Plan Yıldızlar ve Gezegenler Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Tüm İçerik (Canvas üstünde) -->
+    <div class="relative z-10">
+
+        <!-- Üst Menü (Navbar) -->
+        <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-sky-200/70 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <a href="#" class="flex items-center gap-2.5 text-xl font-bold text-slate-900">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center shadow-md shadow-sky-500/25">
+                            <i class="fa-solid fa-atom text-white"></i>
+                        </span>
+                        <span>Dilek Güzel <span class="text-sky-600">Candan</span></span>
+                    </a>
+                    <div class="hidden md:flex items-center space-x-6 text-sm font-semibold">
+                        <a href="#lgs-sayac" class="text-amber-600 hover:text-amber-500 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-stopwatch"></i> LGS Sayacı
+                        </a>
+                        <a href="#hakkimda" class="text-slate-600 hover:text-sky-600 transition">Hakkımda</a>
+                        <a href="#mufredat" class="text-slate-600 hover:text-sky-600 transition">Müfredat</a>
+                        <a href="#videolar" class="text-slate-600 hover:text-sky-600 transition">YouTube</a>
+                        <a href="#yorumlar" class="text-slate-600 hover:text-sky-600 transition">Yorumlar</a>
+                        <a href="#iletisim" class="text-slate-600 hover:text-sky-600 transition">İletişim</a>
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.instagram.com/d_er_m?gwpx=N3ViZ2w2ODdvdnA5" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center hover:scale-110 transition shadow-md">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </a>
+                            <a href="https://wa.me/905330257737?text=Merhaba%20Dilek%20Hanım,%20Fen%20Bilimleri%20özel%20ders%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full transition flex items-center gap-2 shadow-md shadow-green-500/25">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Ana Giriş (Hero) & Gerçekçi Dönen Dünya Simülasyonu -->
+        <header class="pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 border border-sky-200 text-sky-700 text-sm font-semibold mb-6 shadow-sm">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            Marmara Üniversitesi Mezunu • Fen Bilimleri Öğretmeni
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight mb-6">
+                            Bilimi <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-teal-500 to-emerald-500">Deneyerek</span> ve <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">Keşfederek</span> Öğrenin!
+                        </h1>
+                        <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-xl">
+                            Ben <strong class="text-slate-900">Dilek Güzel Candan</strong>. 5, 6, 7 ve 8. sınıf (LGS) öğrencileri için birebir ve online özel dersler veriyorum. Günlük hayattan deneyler, görsel anlatımlar ve <strong class="text-red-500">@ogretfenim9252</strong> YouTube kanalımdaki videolarla Fen Bilimleri artık çok daha eğlenceli.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://wa.me/905330257737?text=Merhaba%20Dilek%20Hanım,%20özel%20ders%20için%20iletişime%20geçiyorum." target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2.5 shadow-lg shadow-green-500/30">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp ile İletişime Geç
+                            </a>
+                            <a href="#mufredat" class="bg-white hover:bg-sky-50 border border-sky-200 text-sky-700 font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-book-open text-sky-500"></i> Müfredatı İncele
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Dönen Gerçekçi Dünya, Ay ve Mars Simülasyonu -->
+                    <div class="flex items-center justify-center py-8">
+                        <div class="earth-container">
+                            <div class="planet-orbit">
+                                <div class="mars" title="Mars"></div>
+                            </div>
+                            <div class="moon-orbit">
+                                <div class="moon" title="Ay"></div>
+                            </div>
+                            <div class="earth-globe" title="Dünya"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- LGS Geri Sayım Sayacı -->
+        <section id="lgs-sayac" class="py-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-3xl p-8 sm:p-10 text-center border-2 border-sky-200/80">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-stopwatch"></i> Canlı Geri Sayım
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6">2027 LGS'ye Kalan Süre</h2>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                        <div class="bg-white border border-sky-100 rounded-2xl p-4 shadow-md">
+                            <div id="lgs-days" class="text-3xl sm:text-4xl font-extrabold text-sky-600">000</div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Gün</div>
+                        </div>
+                        <div class="bg-white border border-amber-100 rounded-2xl p-4 shadow-md">
+                            <div id="lgs-hours" class="text-3xl sm:text-4xl font-extrabold text-amber-500">00</div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Saat</div>
+                        </div>
+                        <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-md">
+                            <div id="lgs-minutes" class="text-3xl sm:text-4xl font-extrabold text-emerald-500">00</div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Dakika</div>
+                        </div>
+                        <div class="bg-white border border-rose-100 rounded-2xl p-4 shadow-md">
+                            <div id="lgs-seconds" class="text-3xl sm:text-4xl font-extrabold text-rose-500">00</div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Saniye</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hakkımda Bölümü -->
+        <section id="hakkimda" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-card p-7 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-university"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Marmara Üniversitesi Mezunu</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Köklü eğitim geçmişi ve güncel pedagojik yaklaşımlarla öğrencilerin seviyesine uygun, kalıcı öğrenme odaklı dersler.
+                        </p>
+                    </div>
+                    <div class="glass-card p-7 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Deney ve Görsel Odaklı</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            İskelet sisteminden elektrik devrelerine, kimyasal tepkimelerden uzay konularına kadar somut örnekler ve deneylerle anlatım.
+                        </p>
+                    </div>
+                    <div class="glass-card p-7 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-person-chalkboard"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Birebir & LGS Hazırlık</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Aktif öğretmenlik tecrübesiyle öğrencinin eksik olduğu konuları nokta atışı tespit eden, yeni nesil soru çözüm stratejileri.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5, 6, 7 ve 8. Sınıf Fen Bilimleri Müfredatı (Sekmeli) -->
+        <section id="mufredat" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-sky-600 font-bold text-sm uppercase tracking-wider">MEB Uyumlu</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Fen Bilimleri Müfredatı</h2>
+                    <p class="text-slate-600">
+                        Sınıf seviyesini seçerek işlediğimiz tüm üniteleri ve o sınıfa özel çalışma ipuçlarını inceleyebilirsiniz.
+                    </p>
+                </div>
+
+                <!-- Sınıf Sekmeleri -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="showGrade(5)" id="tab-5" class="grade-tab bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer shadow-lg shadow-sky-500/25">5. Sınıf</button>
+                    <button onclick="showGrade(6)" id="tab-6" class="grade-tab bg-white text-slate-700 hover:bg-sky-50 border border-sky-200 font-semibold px-6 py-2.5 rounded-xl transition cursor-pointer">6. Sınıf</button>
+                    <button onclick="showGrade(7)" id="tab-7" class="grade-tab bg-white text-slate-700 hover:bg-sky-50 border border-sky-200 font-semibold px-6 py-2.5 rounded-xl transition cursor-pointer">7. Sınıf</button>
+                    <button onclick="showGrade(8)" id="tab-8" class="grade-tab bg-white text-slate-700 hover:bg-sky-50 border border-sky-200 font-semibold px-6 py-2.5 rounded-xl transition cursor-pointer">8. Sınıf (LGS)</button>
+                </div>
+
+                <!-- Ünite Kartları Alanı -->
+                <div id="curriculum-content" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Sınıf İpucu Kutusu -->
+                <div id="curriculum-tip" class="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-4 max-w-3xl mx-auto shadow-sm">
+                    <i class="fa-solid fa-lightbulb text-amber-500 text-2xl mt-0.5"></i>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1" id="tip-title">5. Sınıf Çalışma İpucu</h4>
+                        <p class="text-slate-600 text-sm" id="tip-text">Temel kavramları günlük hayatla ilişkilendirerek ve bol görsel kullanarak öğrenmek ilerleyen yıllar için güçlü bir temel oluşturur.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YouTube Kanalı & Video Galerisi -->
+        <section id="videolar" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-red-500 font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-brands fa-youtube text-lg"></i> @ogretfenim9252
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Konu Anlatımları ve Deneyler</h2>
+                    </div>
+                    <a href="https://www.youtube.com/@ogretfenim9252" target="_blank" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl transition w-fit shadow-lg shadow-red-600/20">
+                        <i class="fa-brands fa-youtube"></i> Kanala Abone Ol
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Video Kart 1 -->
+                    <a href="https://www.youtube.com/@ogretfenim9252" target="_blank" class="glass-card rounded-2xl overflow-hidden group transition hover:-translate-y-1 block">
+                        <div class="aspect-video bg-gradient-to-br from-sky-100 to-blue-200 flex flex-col items-center justify-center relative">
+                            <i class="fa-solid fa-earth-americas text-5xl text-sky-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-sky-800">@ogretfenim9252</span>
+                            <div class="absolute inset-0 bg-slate-900/15 flex items-center justify-center group-hover:bg-slate-900/5 transition">
+                                <div class="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play text-white ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-sky-600">5. & 6. Sınıf • Uzay</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Güneş Sistemi ve Gezegenler</h3>
+                            <p class="text-slate-600 text-sm mt-2">Gezegenlerin özellikleri ve Güneş'e olan sıralamasını kanalımızda izleyin.</p>
+                        </div>
+                    </a>
+
+                    <!-- Video Kart 2 -->
+                    <a href="https://www.youtube.com/@ogretfenim9252" target="_blank" class="glass-card rounded-2xl overflow-hidden group transition hover:-translate-y-1 block">
+                        <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-200 flex flex-col items-center justify-center relative">
+                            <i class="fa-solid fa-bone text-5xl text-emerald-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-emerald-800">@ogretfenim9252</span>
+                            <div class="absolute inset-0 bg-slate-900/15 flex items-center justify-center group-hover:bg-slate-900/5 transition">
+                                <div class="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play text-white ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-emerald-600">6. Sınıf • Canlılar ve Hayat</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Destek ve Hareket (İskelet Sistemi)</h3>
+                            <p class="text-slate-600 text-sm mt-2">Kemik çeşitleri, eklemler ve kasların çalışma prensiplerini model üzerinde inceleyin.</p>
+                        </div>
+                    </a>
+
+                    <!-- Video Kart 3 -->
+                    <a href="https://www.youtube.com/@ogretfenim9252" target="_blank" class="glass-card rounded-2xl overflow-hidden group transition hover:-translate-y-1 block">
+                        <div class="aspect-video bg-gradient-to-br from-amber-100 to-orange-200 flex flex-col items-center justify-center relative">
+                            <i class="fa-solid fa-flask text-5xl text-orange-600 mb-2"></i>
+                            <span class="text-xs font-semibold text-orange-800">@ogretfenim9252</span>
+                            <div class="absolute inset-0 bg-slate-900/15 flex items-center justify-center group-hover:bg-slate-900/5 transition">
+                                <div class="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play text-white ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-orange-600">8. Sınıf LGS • Deney</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">Asitler ve Bazlar Deneyi</h3>
+                            <p class="text-slate-600 text-sm mt-2">Evde yapılabilecek güvenli belirteç deneyleriyle pH ölçeğini uygulamalı öğrenin.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Veli & Öğrenci Yorumları Bölümü -->
+        <section id="yorumlar" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-sky-600 font-bold text-sm uppercase tracking-wider">Sizden Gelenler</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Veli ve Öğrenci Yorumları</h2>
+                    <p class="text-slate-600">
+                        Derslerimiz hakkında düşüncelerinizi paylaşın veya diğer velilerin deneyimlerini okuyun.
+                    </p>
+                </div>
+
+                <!-- Yorum Ekleme Formu -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto mb-12 border-2 border-sky-200/80">
+                    <h3 class="text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-sky-500"></i> Yorum Bırakın
+                    </h3>
+                    <form id="comment-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Adınız Soyadınız</label>
+                                <input type="text" id="comment-name" required placeholder="Örn: Ayşe Yılmaz" class="w-full px-4 py-2.5 rounded-xl border border-sky-200 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Sınıf / Rol</label>
+                                <select id="comment-role" class="w-full px-4 py-2.5 rounded-xl border border-sky-200 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800">
+                                    <option value="5. Sınıf Velisi">5. Sınıf Velisi</option>
+                                    <option value="6. Sınıf Velisi">6. Sınıf Velisi</option>
+                                    <option value="7. Sınıf Velisi">7. Sınıf Velisi</option>
+                                    <option value="8. Sınıf (LGS) Velisi">8. Sınıf (LGS) Velisi</option>
+                                    <option value="Öğrenci">Öğrenci</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Puanınız</label>
+                            <div class="flex gap-2 text-2xl text-amber-400 cursor-pointer" id="star-rating">
+                                <i class="fa-solid fa-star" data-value="1"></i>
+                                <i class="fa-solid fa-star" data-value="2"></i>
+                                <i class="fa-solid fa-star" data-value="3"></i>
+                                <i class="fa-solid fa-star" data-value="4"></i>
+                                <i class="fa-solid fa-star" data-value="5"></i>
+                            </div>
+                            <input type="hidden" id="comment-rating" value="5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Yorumunuz</label>
+                            <textarea id="comment-text" rows="3" required placeholder="Dersler ve öğretmenimiz hakkındaki düşüncelerinizi yazın..." class="w-full px-4 py-2.5 rounded-xl border border-sky-200 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800"></textarea>
+                        </div>
+                        <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 rounded-xl transition flex items-center gap-2 shadow-lg shadow-sky-500/25 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i> Yorumu Yayınla
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Yayınlanan Yorumlar Listesi -->
+                <div id="comments-list" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- İletişim Bölümü -->
+        <section id="iletisim" class="py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="glass-card rounded-3xl p-8 sm:p-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Özel Ders İçin İletişime Geçin</h2>
+                    <p class="text-slate-600 mb-8 max-w-xl mx-auto">
+                        Yüz yüze veya online özel ders programları, müsaitlik durumu ve LGS hazırlık süreci hakkında bilgi almak için <strong class="text-slate-900">Dilek Güzel Candan</strong> ile doğrudan iletişime geçebilirsiniz.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <a href="https://wa.me/905330257737?text=Merhaba%20Dilek%20Hanım,%20Fen%20Bilimleri%20özel%20ders%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-4 rounded-xl transition flex items-center gap-3 text-lg shadow-lg shadow-green-500/25">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> 0533 025 77 37
+                        </a>
+                        <a href="https://www.instagram.com/d_er_m?gwpx=N3ViZ2w2ODdvdnA5" target="_blank" class="bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 hover:opacity-90 text-white font-bold px-7 py-4 rounded-xl transition flex items-center gap-3 text-lg shadow-lg shadow-pink-500/25">
+                            <i class="fa-brands fa-instagram text-2xl"></i> Instagram
+                        </a>
+                        <a href="https://www.youtube.com/@ogretfenim9252" target="_blank" class="bg-red-600 hover:bg-red-700 text-white font-bold px-7 py-4 rounded-xl transition flex items-center gap-3 text-lg shadow-lg shadow-red-600/25">
+                            <i class="fa-brands fa-youtube text-2xl"></i> YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alt Bilgi (Footer) -->
+        <footer class="py-8 border-t border-sky-200/70 bg-white/60 backdrop-blur-sm text-center text-slate-500 text-sm">
+            <div class="flex justify-center gap-5 mb-3">
+                <a href="https://www.instagram.com/d_er_m?gwpx=N3ViZ2w2ODdvdnA5" target="_blank" class="hover:text-pink-500 transition text-lg" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/@ogretfenim9252" target="_blank" class="hover:text-red-500 transition text-lg" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://wa.me/905330257737" target="_blank" class="hover:text-green-500 transition text-lg" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+            <p>© 2026 Dilek Güzel Candan | Fen Bilimleri Özel Ders & Eğitim Platformu. Tüm hakları saklıdır.</p>
+        </footer>
+
+    </div>
+
+    <!-- Sabit (Yüzen) WhatsApp Butonu -->
+    <a href="https://wa.me/905330257737?text=Merhaba%20Dilek%20Hanım,%20Fen%20Bilimleri%20özel%20ders%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" aria-label="WhatsApp ile iletişime geç" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl whatsapp-pulse transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript: Arka Plan Yıldızlar/Gezegenler, LGS Sayacı, Müfredat ve Veli Yorumları -->
+    <script>
+        // 1. Arka Plan Yıldızlar ve Süzülen Mini Gezegenler Simülasyonu
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#0ea5e9', '#14b8a6', '#f59e0b', '#8b5cf6', '#38bdf8'];
+        for (let i = 0; i < 45; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 1.5,
+                dx: (Math.random() - 0.5) * 0.35,
+                dy: (Math.random() - 0.5) * 0.35,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                alpha: Math.random() * 0.35 + 0.15,
+                isStar: Math.random() > 0.35
+            });
+        }
+
+        function drawSpace() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.dx;
+                p.y += p.dy;
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+                if (p.y < -10) p.y = canvas.height + 10;
+                if (p.y > canvas.height + 10) p.y = -10;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                if (p.isStar) {
+                    ctx.moveTo(p.x, p.y - p.r * 2);
+                    ctx.quadraticCurveTo(p.x, p.y, p.x + p.r * 2, p.y);
+                    ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + p.r * 2);
+                    ctx.quadraticCurveTo(p.x, p.y, p.x - p.r * 2, p.y);
+                    ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - p.r * 2);
+                } else {
+                    ctx.arc(p.x, p.y, p.r * 1.8, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                ctx.restore();
+            });
+            requestAnimationFrame(drawSpace);
+        }
+        drawSpace();
+
+        // 2. LGS Geri Sayım Sayacı (2027 LGS: 13 Haziran 2027 09:30)
+        const lgsDate = new Date("2027-06-13T09:30:00").getTime();
+
+        function updateLgsCountdown() {
+            const now = new Date().getTime();
+            const distance = lgsDate - now;
+
+            if (distance < 0) {
+                document.getElementById("lgs-days").textContent = "00";
+                document.getElementById("lgs-hours").textContent = "00";
+                document.getElementById("lgs-minutes").textContent = "00";
+                document.getElementById("lgs-seconds").textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("lgs-days").textContent = String(days).padStart(2, "0");
+            document.getElementById("lgs-hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("lgs-minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("lgs-seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateLgsCountdown();
+        setInterval(updateLgsCountdown, 1000);
+
+        // 3. Müfredat Verileri
+        const curriculumData = {
+            5: {
+                tipTitle: "5. Sınıf Çalışma İpucu",
+                tipText: "Temel kavramları günlük hayatla ilişkilendirerek ve bol görsel/deney kullanarak öğrenmek ilerleyen yıllar için güçlü bir temel oluşturur.",
+                units: [
+                    { no: "1. Ünite", title: "Güneş, Dünya ve Ay", icon: "fa-earth-americas", color: "text-sky-600", bg: "bg-sky-100" },
+                    { no: "2. Ünite", title: "Canlılar Dünyası", icon: "fa-paw", color: "text-emerald-600", bg: "bg-emerald-100" },
+                    { no: "3. Ünite", title: "Kuvvetin Ölçülmesi ve Sürtünme", icon: "fa-weight-hanging", color: "text-amber-600", bg: "bg-amber-100" },
+                    { no: "4. Ünite", title: "Madde ve Değişim", icon: "fa-temperature-half", color: "text-orange-600", bg: "bg-orange-100" },
+                    { no: "5. Ünite", title: "Işığın Yayılması", icon: "fa-sun", color: "text-yellow-600", bg: "bg-yellow-100" },
+                    { no: "6. Ünite", title: "İnsan ve Çevre", icon: "fa-leaf", color: "text-green-600", bg: "bg-green-100" },
+                    { no: "7. Ünite", title: "Elektrik Devre Elemanları", icon: "fa-bolt", color: "text-blue-600", bg: "bg-blue-100" }
+                ]
+            },
+            6: {
+                tipTitle: "6. Sınıf Çalışma İpucu",
+                tipText: "Vücudumuzdaki sistemler (iskelet, sindirim, dolaşım) şema ve modeller üzerinden tekrar edildiğinde çok daha kolay akılda kalır.",
+                units: [
+                    { no: "1. Ünite", title: "Güneş Sistemi ve Tutulmalar", icon: "fa-moon", color: "text-sky-600", bg: "bg-sky-100" },
+                    { no: "2. Ünite", title: "Vücudumuzdaki Sistemler", icon: "fa-bone", color: "text-emerald-600", bg: "bg-emerald-100" },
+                    { no: "3. Ünite", title: "Kuvvet ve Hareket", icon: "fa-gauge-high", color: "text-amber-600", bg: "bg-amber-100" },
+                    { no: "4. Ünite", title: "Madde ve Isı", icon: "fa-fire", color: "text-orange-600", bg: "bg-orange-100" },
+                    { no: "5. Ünite", title: "Ses ve Özellikleri", icon: "fa-volume-high", color: "text-purple-600", bg: "bg-purple-100" },
+                    { no: "6. Ünite", title: "Vücudumuzdaki Sistemler ve Sağlığı", icon: "fa-heart-pulse", color: "text-rose-600", bg: "bg-rose-100" },
+                    { no: "7. Ünite", title: "Elektriğin İletimi", icon: "fa-plug", color: "text-blue-600", bg: "bg-blue-100" }
+                ]
+            },
+            7: {
+                tipTitle: "7. Sınıf Çalışma İpucu",
+                tipText: "Hücre, atom ve karışımlar gibi soyut konular LGS'nin temelidir. Bol soru çözümü ve kavram haritalarıyla pekiştirilmelidir.",
+                units: [
+                    { no: "1. Ünite", title: "Güneş Sistemi ve Ötesi", icon: "fa-rocket", color: "text-sky-600", bg: "bg-sky-100" },
+                    { no: "2. Ünite", title: "Hücre ve Bölünmeler", icon: "fa-microscope", color: "text-emerald-600", bg: "bg-emerald-100" },
+                    { no: "3. Ünite", title: "Kuvvet ve Enerji", icon: "fa-dumbbell", color: "text-amber-600", bg: "bg-amber-100" },
+                    { no: "4. Ünite", title: "Saf Madde ve Karışımlar", icon: "fa-atom", color: "text-orange-600", bg: "bg-orange-100" },
+                    { no: "5. Ünite", title: "Işığın Madde ile Etkileşimi", icon: "fa-wand-magic-sparkles", color: "text-yellow-600", bg: "bg-yellow-100" },
+                    { no: "6. Ünite", title: "Canlılarda Üreme, Büyüme ve Gelişme", icon: "fa-seedling", color: "text-green-600", bg: "bg-green-100" },
+                    { no: "7. Ünite", title: "Elektrik Devreleri", icon: "fa-bolt", color: "text-blue-600", bg: "bg-blue-100" }
+                ]
+            },
+            8: {
+                tipTitle: "8. Sınıf (LGS) Çalışma İpucu",
+                tipText: "LGS'de yeni nesil sorular deney ve grafik yorumlamaya dayanır. Konuyu öğrendikten sonra mutlaka düzenli deneme analizi yapılmalıdır.",
+                units: [
+                    { no: "1. Ünite", title: "Mevsimler ve İklim", icon: "fa-cloud-sun", color: "text-sky-600", bg: "bg-sky-100" },
+                    { no: "2. Ünite", title: "DNA ve Genetik Kod", icon: "fa-dna", color: "text-emerald-600", bg: "bg-emerald-100" },
+                    { no: "3. Ünite", title: "Basınç", icon: "fa-gauge", color: "text-amber-600", bg: "bg-amber-100" },
+                    { no: "4. Ünite", title: "Madde ve Endüstri", icon: "fa-flask-vial", color: "text-orange-600", bg: "bg-orange-100" },
+                    { no: "5. Ünite", title: "Basit Makineler", icon: "fa-gears", color: "text-slate-600", bg: "bg-slate-200" },
+                    { no: "6. Ünite", title: "Enerji Dönüşümleri ve Çevre Bilimi", icon: "fa-solar-panel", color: "text-green-600", bg: "bg-green-100" },
+                    { no: "7. Ünite", title: "Elektrik Yükleri ve Elektrik Enerjisi", icon: "fa-car-battery", color: "text-blue-600", bg: "bg-blue-100" }
+                ]
+            }
+        };
+
+        function showGrade(grade) {
+            document.querySelectorAll('.grade-tab').forEach(btn => {
+                btn.className = "grade-tab bg-white text-slate-700 hover:bg-sky-50 border border-sky-200 font-semibold px-6 py-2.5 rounded-xl transition cursor-pointer";
+            });
+            document.getElementById(`tab-${grade}`).className = "grade-tab bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer shadow-lg shadow-sky-500/25";
+
+            const container = document.getElementById('curriculum-content');
+            const data = curriculumData[grade];
+            container.innerHTML = data.units.map(u => `
+                <div class="glass-card rounded-2xl p-6 transition hover:-translate-y-1 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl ${u.bg} flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${u.icon} ${u.color} text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">${u.no}</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">${u.title}</h3>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('tip-title').textContent = data.tipTitle;
+            document.getElementById('tip-text').textContent = data.tipText;
+        }
+
+        showGrade(5);
+
+        // 4. Veli & Öğrenci Yorumları Sistemi
+        const defaultComments = [
+            {
+                name: "Zeynep K.",
+                role: "8. Sınıf (LGS) Velisi",
+                rating: 5,
+                text: "Dilek hocamız sayesinde kızımın fen netleri çok kısa sürede arttı. Konuları deneylerle ve günlük hayattan örneklerle anlatması harika!",
+                date: "12.12.2026"
+            },
+            {
+                name: "Mehmet A.",
+                role: "6. Sınıf Velisi",
+                rating: 5,
+                text: "Oğlum fen dersinden çekiniyordu, şimdi ise ders gününü iple çekiyor. YouTube kanalındaki videoları da tekrar için çok faydalı oluyor.",
+                date: "05.12.2026"
+            },
+            {
+                name: "Elif S.",
+                role: "7. Sınıf Velisi",
+                rating: 5,
+                text: "Hem güler yüzlü hem de çok disiplinli bir öğretmen. Eksik konuları nokta atışı tespit edip hemen tamamlıyor. Çok memnunuz.",
+                date: "28.11.2026"
+            }
+        ];
+
+        const stars = document.querySelectorAll('#star-rating i');
+        const ratingInput = document.getElementById('comment-rating');
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = star.getAttribute('data-value');
+                ratingInput.value = val;
+                stars.forEach(s => {
+                    if (s.getAttribute('data-value') <= val) {
+                        s.classList.remove('fa-regular', 'text-slate-300');
+                        s.classList.add('fa-solid', 'text-amber-400');
+                    } else {
+                        s.classList.remove('fa-solid', 'text-amber-400');
+                        s.classList.add('fa-regular', 'text-slate-300');
+                    }
+                });
+            });
+        });
+
+        function loadComments() {
+            const saved = JSON.parse(localStorage.getItem('dilekHocaComments'));
+            return saved && saved.length > 0 ? saved : defaultComments;
+        }
+
+        function renderComments() {
+            const comments = loadComments();
+            const list = document.getElementById('comments-list');
+            list.innerHTML = comments.map(c => `
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="text-amber-400 text-sm">
+                                ${'<i class="fa-solid fa-star"></i>'.repeat(c.rating)}${'<i class="fa-regular fa-star text-slate-300"></i>'.repeat(5 - c.rating)}
+                            </div>
+                            <span class="text-xs text-slate-400">${c.date}</span>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4 italic">"${c.text}"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-sky-100">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-teal-400 text-white font-bold flex items-center justify-center shrink-0">
+                            ${c.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">${c.name}</h4>
+                            <span class="text-xs font-semibold text-sky-600">${c.role}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('comment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('comment-name').value.trim();
+            const role = document.getElementById('comment-role').value;
+            const rating = parseInt(document.getElementById('comment-rating').value);
+            const text = document.getElementById('comment-text').value.trim();
+            const date = new Date().toLocaleDateString('tr-TR');
+
+            if (!name || !text) return;
+
+            const comments = loadComments();
+            comments.unshift({ name, role, rating, text, date });
+            localStorage.setItem('dilekHocaComments', JSON.stringify(comments));
+
+            this.reset();
+            ratingInput.value = 5;
+            stars.forEach(s => {
+                s.classList.remove('fa-regular', 'text-slate-300');
+                s.classList.add('fa-solid', 'text-amber-400');
+            });
+            renderComments();
+        });
+
+        renderComments();
+    </script>
+</body>
+</html>
